@@ -65,20 +65,7 @@ const hasToc = headings.length > 0;
     </aside>
 
     <div class="docs-main">
-      {/* Content header */}
-      <div id='content-header' class='animate'>
-        <slot name='header' />
-      </div>
-
       <slot />
-
-      {/* Content */}
-      <div
-        id='content'
-        class={cn('max-w-none animate mt-8 md:min-w-[45ch] overflow-x-hidden', 'prose text-base')}
-      >
-        <slot />
-      </div>
     </div>
 
     {hasToc && (
@@ -104,7 +91,7 @@ const hasToc = headings.length > 0;
   >
   </div>
 
-  <BackToTop header='content-header' content='content'>
+  <BackToTop content='content'>
     <button
       slot='other-icons'
       aria-label='Toggle sidebar'
