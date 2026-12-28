@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { siteConfig } from './src/config/site.ts';
+import { siteConfig } from '@/config/site.ts';
 import AutoImport from 'astro-auto-import';
 
 export default defineConfig({

@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'Tổ Sư Thiền',
   title: 'Tổ Sư Thiền',
   description: 'Tổ Sư Thiền',
-  siteUrl: 'https://data.tosuthien.org',
+  siteUrl: 'https://tracuu.tosuthien.org',
   language: 'vi',
   locale: 'vi_VN',
   dateLocale: 'vi_VN',
