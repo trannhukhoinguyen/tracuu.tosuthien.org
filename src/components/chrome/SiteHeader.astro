@@ -4,11 +4,12 @@ import Logomark from '@/components/ui/Logomark.astro';
 import { docsParentCategories } from '@/config/docs';
 import { siteConfig } from '@/config/site';
 import { getCategoriesForParent, getCategoryHref } from '@/lib/docs';
+import { isExternalHref } from '@/lib/helper';
 
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 const actionIcon = siteConfig?.action?.href?.includes('github.com') ? 'social-github' : 'arrow-up-right';
-const actionIsExternal = /^https?:\/\//.test(siteConfig?.action?.href);
+const actionIsExternal = isExternalHref(siteConfig?.action?.href);
 ---
 
 <header class="site-header">

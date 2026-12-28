@@ -12,7 +12,7 @@ export const siteConfig = {
   editBaseUrl: 'https://github.com/xocothemes/compass/edit/main/',
   /** The button at the end of the header and in the mobile menu. */
   action: {
-    // label: 'GitHub', href: 'https://github.com/xocothemes/compass'
+    label: 'Tổ Sư Thiền', href: 'https://tosuthien.org/offering',
   },
   footerText: 'Tổ Sư Thiền',
   searchPlaceholderText: 'Tìm kiếm tài liệu...',
@@ -44,6 +44,8 @@ export const siteConfig = {
 };
 
 export const footerLinks = [
+  { label: 'Tổ Sư Thiền', href: 'https://tosuthien.org/offering' },
+  { label: 'Sa di', href: 'https://sadi.tosuthien.org/' },
   { label: 'RSS feed', href: '/rss.xml' },
   { label: 'Sitemap', href: '/sitemap-index.xml' },
   { label: 'llms.txt', href: '/llms.txt' },
