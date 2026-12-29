@@ -6,6 +6,12 @@ import { siteConfig } from '@/config/site';
 import { getCategoriesForParent, getCategoryHref } from '@/lib/docs';
 import { isExternalHref } from '@/lib/helper';
 
+const extraInternalNavPaths = [
+  { slug: 'offering', name: 'Cúng dường'},
+  { slug: 'media', name: 'Media'},
+  { slug: 'website', name: 'Website'},
+];
+
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 const actionIcon = siteConfig?.action?.href?.includes('github.com') ? 'social-github' : 'arrow-up-right';
@@ -25,6 +31,15 @@ const actionIsExternal = isExternalHref(siteConfig?.action?.href);
         return (
           <a href={href} class="site-nav-link" aria-current={isActive(href) ? 'page' : undefined}>
             {parent.name}
+          </a>
+        );
+      })}
+
+      {extraInternalNavPaths.map((path) => {
+        const href = `/${path.slug}`;
+        return (
+          <a href={href} class="site-nav-link" aria-current={isActive(href) ? 'page' : undefined}>
+            {path.name}
           </a>
         );
       })}

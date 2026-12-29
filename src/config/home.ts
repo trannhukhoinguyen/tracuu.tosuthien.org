@@ -1,7 +1,7 @@
 import { siteConfig } from '@/config/site';
 export const home = {
   hero: {
-    eyebrow: 'Tra cứu Tổ sư thiền',
+    eyebrow: siteConfig.name,
     title: 'Chúng tôi có thể giúp gì?',
     description: 'Thông tin về giác giả, công án, kinh luận, thiên đường, địa danh, quán chay...',
     placeholder: siteConfig.searchPlaceholderText,

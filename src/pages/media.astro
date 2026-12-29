@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Logomark from '@/components/ui/Logomark.astro';
+
+const title = 'Media';
+const description = 'Danh sách Video & Audio liên quan đến Tổ Sư Thiền';
+
+interface Audio {
+  title: string;
+  url: string;
+  target?: string;
+}
+interface Video {
+  title: string;
+  url: string;
+  cover?: string;
+  target?: string;
+}
+
+const audios: Audio[] = [
+  {
+    title: 'Bảo Tạng Luận - Tăng Triệu',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Bảo+Tạng+Luận+-+Tăng+Triệu',
+  },
+  {
+    title: 'Chư Kinh Tập Yếu - HT Thích Duy Lực dịch',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Chư+Kinh+Tập+Yếu',
+  },
+  {
+    title: 'Cội Nguồn Truyền Thừa',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Cội+Nguồn+Truyền+Thừa',
+  },
+  {
+    title: 'Duy Lực Ngữ Lục - Quyển Hạ',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Duy+Lực+Ngữ+Lục+-+Quyển+Hạ',
+  },
+  {
+    title: 'Duy Lực Ngữ Lục - Quyển Thượng',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Duy+Lực+Ngữ+Lục+-+Quyển+Thượng',
+  },
+  {
+    title: 'Góp Nhặt Lời Phật Tổ',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Góp+Nhặt+Lời+Phật+Tổ',
+  },
+  {
+    title: 'Kinh Lăng Già - HT Thích Duy Lực dịch',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Kinh+Lăng+Già+~+HT+Duy+Lực+dịch',
+  },
+  {
+    title: 'Kinh Lăng Nghiêm - HT Thích Duy Lực dịch',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Kinh+Lăng+Nghiêm+~+HT+Duy+Lực+dịch',
+  },
+  {
+    title: 'Kinh Pháp Bảo Đàn - HT Thích Duy Lực dịch',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Kinh+Pháp+Bảo+Đàn+~+HT+Duy+Lực+dịch',
+  },
+  {
+    title: 'Nam Tuyền Ngữ Lục',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Nam+Tuyền+Ngữ+Lục',
+  },
+  {
+    title: 'Phật Pháp Với Khoa Học',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Phật+Pháp+Với+Khoa+Học',
+  },
+  {
+    title: 'Phật Pháp Với Thiền Tông',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Phật+Pháp+Với+Thiền+Tông',
+  },
+  {
+    title: 'Tham Thiền Cảnh Ngữ - Thiền Sư Bác Sơn',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Tham+Thiền+Cảnh+Ngữ+-+Thiền+Sư+Bác+Sơn',
+  },
+  {
+    title: 'Tham Thiền Phổ Thuyết - Quyển Hạ - TS Lai Quả',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Tham+Thiền+Phổ+Thuyết+-+Quyển+Hạ+-+TS+Lai+Quả',
+  },
+  {
+    title: 'Tham Thiền Phổ Thuyết - Quyển Thượng - TS Lai Quả',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Tham+Thiền+Phổ+Thuyết+-+Quyển+Thượng+-+TS+Lai+Quả',
+  },
+  {
+    title: 'Thiền Thất Khai Thị Lục - TS Lai Quả',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Thiền+Thất+Khai+Thị+Lục+-+TS+Lai+Quả',
+  },
+  {
+    title: 'Trung Phong Pháp Ngữ',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Trung+Phong+Pháp+Ngữ',
+  },
+  {
+    title: 'Tín Tâm Minh Tịch Nghĩa Giải - Tổ Trung Phong',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Tín+Tâm+Minh+Tịch+Nghĩa+Giải+-+Tổ+Trung+Phong',
+  },
+  {
+    title: 'Vũ Trụ Quan Thế Kỷ 21',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Vũ+Trụ+Quan+Thế+Kỷ+21',
+  },
+  {
+    title: 'Đường Lối Thực Hành Tổ Sư Thiền _ Lâm Tế Ngữ Lục',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Đường+Lối+Thực+Hành+Tổ+Sư+Thiền+_+Lâm+Tế+Ngữ+Lục',
+  },
+  {
+    title: 'Đại Huệ Ngữ Lục',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Đại+Huệ+Ngữ+Lục',
+  },
+  {
+    title: 'Đại Thừa Tuyệt Đối Luận - TS Nguyệt Khê',
+    url: 'https://ph.tinhtong.vn/Home/MP3?p=MP3*-+T+Duy+Luc*Đại+Thừa+Tuyệt+Đối+Luận+-+TS+Nguyệt+Khê',
+  },
+];
+
+const videos: Video[] = [
+  {
+    title: '',
+    url: '',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="hero">
+    <div class="shell flex flex-col gap-10 py-14 md:flex-row md:gap-16">
+      <div class="hero-pill">
+        <span class="hero-pill-dot">
+          🎧
+        </span>
+        <h2>HT. THÍCH DUY LỰC</h2>
+      </div>
+      <div class="mt-12 flex flex-wrap justify-center gap-2">
+        {
+          audios?.length ? audios?.map(audio => <a href={audio.url} target="_blank" class="popular-chip">{audio.title}</a>) : ''
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="shell flex flex-col gap-10 py-14 md:flex-row md:gap-16">
+      <div class="hero-pill">
+        <span class="hero-pill-dot">
+          🎥
+        </span>
+        <h2></h2>
+      </div>
+      <div class="mt-12 flex flex-wrap justify-center gap-2">
+        {
+          videos?.length ? videos?.map(video => <a href={video.url} target="_blank" class="popular-chip">{video.title}</a>) : ''
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

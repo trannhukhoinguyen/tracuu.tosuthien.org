@@ -12,14 +12,14 @@ export default defineConfig({
     AutoImport({
       imports: [
         // Hoặc bạn cũng có thể dùng alias (nếu project đã setup alias @/)
-        "@/components/ui/SutraFieldset.astro",
-        "@/components/ui/DharmaFieldset.astro",
-        "@/components/ui/DialogueBubble.astro",
-        "@/components/ui/Link2Post.astro",
+        '@/components/ui/SutraFieldset.astro',
+        '@/components/ui/DharmaFieldset.astro',
+        '@/components/ui/DialogueBubble.astro',
+        '@/components/ui/Link2Post.astro',
       ],
     }),
     mdx(),
-    sitemap()
+    sitemap(),
   ],
   image: {
     layout: 'constrained',
@@ -34,6 +34,11 @@ export default defineConfig({
     },
   },
   vite: {
+    server: {
+      watch: {
+        ignored: ['**/*~'],
+      },
+    },
     plugins: [tailwindcss()],
   },
 });

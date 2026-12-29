@@ -2,12 +2,12 @@ export const docsParentCategories = [
   {
     slug: 'enlighteners',
     name: 'Giác giả',
-    description: 'enlighteners.',
+    description: 'Phật, Bồ tát, Thiền sư, Cư sĩ',
   },
   {
     slug: 'koans',
     name: 'Công án',
-    description: 'koans',
+    description: 'Các tập Công án nổi tiếng trong lịch sử Thiền tông',
   },
   {
     slug: 'means',

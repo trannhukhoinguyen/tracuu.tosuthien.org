@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: 'Tổ Sư Thiền',
+  name: 'Dữ liệu Tổ Sư Thiền',
   title: 'Tổ Sư Thiền',
   description: 'Tổ Sư Thiền',
   siteUrl: 'https://tracuu.tosuthien.org',
@@ -15,7 +15,7 @@ export const siteConfig = {
     label: 'Tổ Sư Thiền', href: 'https://tosuthien.org/offering',
   },
   footerText: 'Tổ Sư Thiền',
-  searchPlaceholderText: 'Tìm kiếm tài liệu...',
+  searchPlaceholderText: 'Tra cứu...',
   socials: [
     {
       label: 'THAM TỔ SƯ THIỀN',

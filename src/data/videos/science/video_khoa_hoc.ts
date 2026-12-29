@@ -12,7 +12,7 @@ const VIDEO_SCIENCE_VIDS: video[] = [
     url: "https://www.youtube.com/watch?v=BaGhStLH8vM",
     thumbnail: "https://i.ytimg.com/vi/BaGhStLH8vM/mqdefault.jpg",
   },
-   {
+  {
     id: "LFn2Uy9--qQ",
     title: "Sự Thật Về Cái Chết",
     url: "https://www.youtube.com/watch?v=LFn2Uy9--qQ",
