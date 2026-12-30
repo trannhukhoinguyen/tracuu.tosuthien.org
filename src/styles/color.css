@@ -18,11 +18,19 @@
   --color-black: #000;
 
   /* Linear Color */
+  --linear-multi: linear-gradient(-45deg, #ee7752, gold, #e73c7e, #23a6d5, darkkhaki, #23d5ab);
   --linear-red: linear-gradient(90deg, red, #fbe7e7);
   --linear-gold: linear-gradient(90deg, gold, #fff4cc);
   --linear-pink: linear-gradient(90deg, pink, #ffdbea);
-  --linear-buddha-glow: linear-gradient(120deg, #bf953f 0%, #ffd700 35%, #fff6db 50%, #ffd700 65%, #bf953f 100%);
-  --linear-multi: linear-gradient(-45deg, #ee7752, gold, #e73c7e, #23a6d5, darkkhaki, #23d5ab);
+  /* Theme Light (mặc định): Dùng tông vàng đồng / hổ phách đậm, điểm sáng ở mức vừa phải */
+  --linear-buddha-glow: linear-gradient(
+          90deg,
+          #78350f 0%,    /* Nâu vàng đậm */
+          #b45309 25%,   /* Vàng đồng */
+          #d97706 50%,   /* Điểm lóa sáng (vàng cam ấm, không dùng trắng) */
+          #b45309 75%,
+          #78350f 100%
+  );
 
   /* Accent Color */
   --color-accent-mistyrose: mistyrose;
@@ -215,4 +223,17 @@
   --color-brand-gray-600: #525865;
   --color-brand-gray-900: #111827;
   --brand-gray-900: #111827;
+}
+
+/* Theme Dark (Astro/Starlight thường dùng data-theme="dark" hoặc class .dark) */
+[data-theme="dark"],
+.dark {
+  --linear-buddha-glow: linear-gradient(
+          90deg,
+          #b8860b 0%,
+          #ffd700 25%,
+          #fff8dc 50%,   /* Lóa sáng trắng vàng trên nền tối rất đẹp */
+          #ffd700 75%,
+          #b8860b 100%
+  );
 }

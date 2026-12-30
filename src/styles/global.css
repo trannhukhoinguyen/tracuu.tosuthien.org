@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import 'color.css';
+@import 'font.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -2368,4 +2370,25 @@ html.dark .astro-code[data-language='text'] span {
   .docs-link-card:hover {
     transform: none;
   }
+}
+
+/* Typography */
+h2 {
+  color: var(--color-accent-orange);
+}
+
+h3 {
+  color: var(--color-accent-green);
+}
+
+h4 {
+  color: var(--color-accent-deeppink);
+}
+
+h5 {
+  color: var(--color-accent-tan);
+}
+
+h6 {
+  color: var(--color-accent-brown);
 }
