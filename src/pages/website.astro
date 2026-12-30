@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const title = 'Website';
+const description = 'Danh sách Trang Web & Facebook liên quan đến Tổ Sư Thiền';
+
+interface Website {
+  title: string;
+  url: string;
+  target?: string;
+}
+interface Facebook {
+  title: string;
+  url: string;
+  cover?: string;
+  target?: string;
+}
+
+const websites: Website[] = [
+  {
+    title: '',
+    url: '',
+  },
+];
+
+const facebooks: Facebook[] = [
+  {
+    title: '',
+    url: '',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="hero">
+    <div class="shell flex flex-col gap-10 py-14 md:flex-row md:gap-16">
+      <div class="hero-pill">
+        <span class="hero-pill-dot">
+          🌐
+        </span>
+        <h2></h2>
+      </div>
+      <div class="mt-12 flex flex-wrap justify-center gap-2">
+        {
+          websites?.length ? websites?.map(web => <a href={web.url} target="_blank" class="popular-chip">{web.title}</a>) : ''
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="shell flex flex-col gap-10 py-14 md:flex-row md:gap-16">
+      <div class="hero-pill">
+        <span class="hero-pill-dot">
+          📰
+        </span>
+        <h2></h2>
+      </div>
+      <div class="mt-12 flex flex-wrap justify-center gap-2">
+        {
+          facebooks?.length ? facebooks?.map(facebook => <a href={facebook.url} target="_blank" class="popular-chip">{facebook.title}</a>) : ''
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

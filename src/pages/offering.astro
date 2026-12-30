@@ -1,0 +1,751 @@
+---
+import { zenHallList } from '@/data/ZenHallData';
+import FacebookPost from '@/components/ui/FacebookPost.astro';
+import GoogleMap from '@/components/ui/map/GoogleMap.astro';
+import Layout from "@/layouts/BaseLayout.astro";
+
+const title = 'Cúng dường';
+const description = 'Thông tin nơi tiếp nhận cúng dường các Thiền Viện';
+
+// 1. Phân loại Quốc gia
+const vnPagodas = zenHallList.filter(p => p.countryCode === 'VN');
+const usPagodas = zenHallList.filter(p => p.countryCode === 'US');
+
+// 2. Phân loại 3 Miền cho Việt Nam (Bắc - Trung - Nam)
+const vnBacPagodas = vnPagodas.filter(p => p.region === 'BAC');
+const vnTrungPagodas = vnPagodas.filter(p => p.region === 'TRUNG');
+const vnNamPagodas = vnPagodas.filter(p => p.region === 'NAM' || (!['BAC', 'TRUNG'].includes(p.region || '')));
+
+type Box = { top: number; left: number; width: number; height: number };
+const boxes: Record<string, Box> = {
+  vn: { top: 5, left: 5, width: 90, height: 40 },
+  us: { top: 52, left: 5, width: 90, height: 40 }
+};
+
+function getGlobalPosition(region: string, lat: number, lng: number, localX: number, localY: number) {
+  const box = boxes[region] || boxes.vn;
+  const globalLeft = box.left + ((lat || localX) * box.width) / 100;
+  const globalTop = box.top + ((lng || localY) * box.height) / 100;
+  return `top: ${globalTop}%; left: ${globalLeft}%;`;
+}
+---
+
+<Layout title={title} description={description}>
+  <div class="map-layout">
+    <!-- CỘT BÊN TRÁI: DANH SÁCH / BẢN ĐỒ -->
+    <div class="sidebar-left">
+      <div class="view-toggle">
+        <button type="button" class="toggle-btn active" data-view="list">
+          <span class="btn-icon">📋</span> Danh sách ({zenHallList.length})
+        </button>
+      </div>
+
+      <div class="view-content view-list active">
+        <div class="pagoda-list-container">
+          <!-- Nhóm Việt Nam -->
+          <div class="list-group">
+            <div class="group-title">🇻🇳 VIỆT NAM ({vnPagodas.length})</div>
+
+            {vnTrungPagodas.length > 0 && (
+              <div class="sub-group">
+                <div class="sub-group-title">🟡 Miền Trung ({vnTrungPagodas.length})</div>
+                {vnTrungPagodas.map((item) => (
+                  <div class="list-item trigger-item" data-id={item.id}>
+                    <div class="item-title">{item.templeName}</div>
+                    <div class="item-address">{item.placeAddress || item.address}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {vnNamPagodas.length > 0 && (
+              <div class="sub-group">
+                <div class="sub-group-title">🟢 Miền Nam ({vnNamPagodas.length})</div>
+                {vnNamPagodas.map((item, index) => (
+                  <div
+                    class={`list-item trigger-item ${(vnBacPagodas.length === 0 && vnTrungPagodas.length === 0 && index === 0) ? 'active' : ''}`}
+                    data-id={item.id}
+                  >
+                    <div class="item-title">{item.templeName}</div>
+                    <div class="item-address">{item.placeAddress || item.address}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {vnBacPagodas.length > 0 && (
+              <div class="sub-group">
+                <div class="sub-group-title">🔴 Miền Bắc ({vnBacPagodas.length})</div>
+                {vnBacPagodas.map((item, index) => (
+                  <div class={`list-item trigger-item ${index === 0 ? 'active' : ''}`} data-id={item.id}>
+                    <div class="item-title">{item.templeName}</div>
+                    <div class="item-address">{item.placeAddress || item.address}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <!-- Nhóm Mỹ -->
+          {usPagodas.length > 0 && (
+            <div class="list-group">
+              <div class="group-title">🇺🇸 HOA KỲ ({usPagodas.length})</div>
+              {usPagodas.map((item) => (
+                <div class="list-item trigger-item" data-id={item.id}>
+                  <div class="item-title">{item.templeName}</div>
+                  <div class="item-address">{item.placeAddress || item.address}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- CỘT BÊN PHẢI: KHUNG THÔNG TIN CÚNG DƯỜNG -->
+    <div class="info-sidebar" id="infoSidebar">
+      {zenHallList.map((data, index) => (
+        <div class={`info-panel ${index === 0 ? 'active' : ''}`} id={`panel-${data.id}`}>
+          <div class="donation-receiving-info-area">
+            <h3 class="donation-header-title">THÔNG TIN NƠI TIẾP NHẬN CÚNG DƯỜNG</h3>
+            <p class="donation-header-subtitle">
+              Các bạn có thể xem thông báo chính thức từ chùa tại bài đăng bên dưới.
+            </p>
+
+            <section class="donation-section">
+              {data.extraImage && (
+                <img class="extra-image" src={data.extraImage} alt={data.templeName || 'Extra image'} loading="lazy" />
+              )}
+
+              {data.templeName && data.placeAddress && data.pagodaUrl && (
+                <div class="fb-fallback">
+                  <h5 class="temple-name">
+                    {data.templeName}{' '}
+                    <a
+                      href={data.pagodaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Xem thông tin chùa"
+                      class="see-more-icon"
+                    >
+                      ↗️
+                    </a>
+                  </h5>
+                  <p class="place-address">{data.placeAddress}</p>
+                </div>
+              )}
+
+              {data.facebookPostUrl && (
+                <div class="fb-fallback">
+                  <h4 class="donation-header-title">THÔNG BÁO</h4>
+                  <FacebookPost url={data.facebookPostUrl} />
+                </div>
+              )}
+
+              {data.eventTitle && <h4 class="event-title">{data.eventTitle}</h4>}
+
+              <!-- Trong .donation-section -->
+              {(data.announcement1 || data.announcement2) && (
+                <div class="qr-image-area media-row">
+                  {data.announcement1 && (
+                    <img src={data.announcement1} alt="Thông báo 1" loading="lazy" />
+                  )}
+                  {data.announcement2 && (
+                    <img src={data.announcement2} alt="Thông báo 2" loading="lazy" />
+                  )}
+                </div>
+              )}
+
+              {data.thanksFacebookCommentUrl && (
+                <div class="fb-fallback">
+                  <h4 class="donation-header-title">LỜI NGỎ CẢM ƠN</h4>
+                  <img class="thanks-image" src={data.thanksFacebookCommentUrl} alt="Lời ngỏ cảm ơn" loading="lazy" />
+                </div>
+              )}
+            </section>
+          </div>
+
+          <div class="donation-receiving-info-area">
+            <header class="donation-header">
+              <h3 class="donation-header-title">TÀI KHOẢN NHẬN CÚNG DƯỜNG</h3>
+            </header>
+
+            <div class="receiving-info-area">
+              <p>Mọi sự phát tâm ủng hộ, xin Quý vị gửi vào thông tin tài khoản bên dưới:</p>
+              <p>
+                (Quý vị nên ghi rõ: <b>Tên, Pháp danh (nếu có), Cúng dường cho: <em>{data.eventTitle}</em></b>)
+              </p>
+              <ul>
+                <li>Số tài khoản: <b>{data.bankNumber}</b></li>
+                <li>Chủ tài khoản: <b>{data.bankHost}</b></li>
+                <li>Tên ngân hàng: <b>{data.bankName}</b></li>
+                <li>
+                  {data.bankHostRole} <b>{data.placeName}</b> toạ lạc tại <b>{data.placeAddress}</b>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Trong phần tài khoản -->
+            {(data.bankAccountSrc || data.bankQrSrc) && (
+              <div class="qr-image-area media-row">
+                {data.bankAccountSrc && (
+                  <img src={data.bankAccountSrc} alt="Thông tin tài khoản ngân hàng" loading="lazy" />
+                )}
+                {data.bankQrSrc && (
+                  <img src={data.bankQrSrc} alt="Mã QR chuyển khoản" loading="lazy" />
+                )}
+              </div>
+            )}
+
+            {data.googleMap && (
+              <div class="receiving-info-area map-embed-wrap">
+                <GoogleMap embed={data.googleMap} />
+              </div>
+            )}
+
+            <h3 class="thank-you-message">XIN CHÂN THÀNH CẢM ƠN!</h3>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* BỐ CỤC CHÍNH */
+  .map-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* CỘT BÊN TRÁI */
+  .sidebar-left {
+    width: 360px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 80px;
+  }
+
+  .view-toggle {
+    display: flex;
+    gap: 8px;
+    background: #f4f4f5;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+    margin-bottom: 12px;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 7px;
+    font-weight: 600;
+    color: #52525b;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .toggle-btn.active {
+    background: #f59e0b;
+    color: #111827;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+  }
+
+  .pagoda-list-container {
+    height: calc(100vh - 180px);
+    min-height: 460px;
+    max-height: 760px;
+    overflow-y: auto;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    padding: 12px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scrollbar-width: thin;
+  }
+
+  .group-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #b45309;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #fde68a;
+    letter-spacing: 0.4px;
+  }
+
+  .sub-group {
+    margin-bottom: 12px;
+  }
+
+  .sub-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #52525b;
+    margin-bottom: 6px;
+    padding: 3px 8px;
+    background: #f4f4f5;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  .list-item {
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .list-item:hover {
+    border-color: #d97706;
+    background: #fffbeb;
+    transform: translateX(2px);
+  }
+
+  .list-item.active {
+    border-color: #d97706;
+    background: #fef3c7;
+    box-shadow: inset 4px 0 0 #d97706;
+  }
+
+  .item-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #18181b;
+    margin-bottom: 3px;
+  }
+
+  .list-item.active .item-title {
+    color: #92400e;
+  }
+
+  .item-address {
+    font-size: 12px;
+    color: #52525b;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .list-item.active .item-address {
+    color: #78350f;
+  }
+
+  /* CỘT BÊN PHẢI */
+  .info-sidebar {
+    flex: 1;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  }
+
+  .info-panel {
+    display: none;
+  }
+
+  .info-panel.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .donation-receiving-info-area {
+    margin-bottom: 24px;
+  }
+
+  .donation-receiving-info-area:last-child {
+    margin-bottom: 0;
+  }
+
+  .donation-header-title {
+    color: #991b1b;
+    margin: 0 0 8px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .donation-header-subtitle {
+    color: #52525b;
+    margin: 0 0 14px;
+    font-size: 13.5px;
+  }
+
+  .donation-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fb-fallback {
+    min-width: 0;
+  }
+
+  .temple-name {
+    font-size: 1.45rem;
+    margin: 0 0 4px;
+    color: var(--color-accent-goldenrod, #d97706);
+  }
+
+  .event-title {
+    font-size: 1.25rem;
+    margin: 4px 0;
+    color: var(--color-accent-palevioletred, #db2777);
+  }
+
+  .place-address {
+    font-size: 0.95rem;
+    margin: 0;
+    color: var(--color-accent-green, #15803d);
+  }
+
+  .see-more-icon {
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .receiving-info-area {
+    color: #18181b;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .receiving-info-area p {
+    margin: 0 0 10px;
+  }
+
+  .receiving-info-area ul {
+    margin: 8px 0 14px;
+    padding-left: 20px;
+  }
+
+  .receiving-info-area li {
+    margin-bottom: 6px;
+  }
+
+  .extra-image,
+  .thanks-image {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    max-height: 280px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+    background: #fafafa;
+  }
+
+  .qr-image-area,
+  .media-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .qr-image-area img,
+  .media-row img {
+    display: block;
+    flex: 0 1 auto;
+    width: auto;
+    max-width: min(320px, 100%);
+    height: auto;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+    background: #ffffff;
+  }
+
+  .map-embed-wrap :global(iframe) {
+    width: 100%;
+    max-width: 100%;
+    height: 360px;
+    border: 0;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .thank-you-message {
+    text-align: center;
+    color: #15803d;
+    margin: 24px 0 0;
+    font-weight: 700;
+  }
+
+  /* Video (nếu bật lại) */
+  .video-area {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+    background: transparent;
+    max-width: 480px;
+  }
+
+  .video-item {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  /* =========================================================
+     DARK THEME OVERRIDES
+     ========================================================= */
+  :global(html.dark) .view-toggle {
+    background: #18181b;
+    border-color: #27272a;
+  }
+
+  :global(html.dark) .toggle-btn {
+    color: #d4d4d8;
+  }
+
+  :global(html.dark) .toggle-btn.active {
+    background: #f59e0b;
+    color: #111827;
+  }
+
+  :global(html.dark) .pagoda-list-container {
+    background: #09090b;
+    border-color: #27272a;
+  }
+
+  :global(html.dark) .group-title {
+    color: #fbbf24;
+    border-bottom-color: #3f3f46;
+  }
+
+  :global(html.dark) .sub-group-title {
+    background: #27272a;
+    color: #e4e4e7;
+  }
+
+  :global(html.dark) .list-item {
+    background: #18181b;
+    border-color: #27272a;
+  }
+
+  :global(html.dark) .list-item:hover {
+    background: #27272a;
+    border-color: #f59e0b;
+  }
+
+  :global(html.dark) .list-item.active {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: #f59e0b;
+    box-shadow: inset 4px 0 0 #f59e0b;
+  }
+
+  :global(html.dark) .item-title {
+    color: #f4f4f5;
+  }
+
+  :global(html.dark) .list-item.active .item-title {
+    color: #fde68a;
+  }
+
+  :global(html.dark) .item-address {
+    color: #b4b4bd;
+  }
+
+  :global(html.dark) .list-item.active .item-address {
+    color: #fef3c7;
+  }
+
+  :global(html.dark) .info-sidebar {
+    background: #18181b;
+    border-color: #27272a;
+    box-shadow: none;
+    color: #e4e4e7;
+  }
+
+  :global(html.dark) .temple-name {
+    color: #fbbf24;
+  }
+
+  :global(html.dark) .event-title {
+    color: #f472b6;
+  }
+
+  :global(html.dark) .place-address {
+    color: #4ade80;
+  }
+
+  :global(html.dark) .donation-header-title {
+    color: #f87171;
+  }
+
+  :global(html.dark) .donation-header-subtitle {
+    color: #b4b4bd;
+  }
+
+  :global(html.dark) .receiving-info-area {
+    color: #e4e4e7;
+  }
+
+  :global(html.dark) .receiving-info-area b,
+  :global(html.dark) .receiving-info-area strong {
+    color: #f4f4f5;
+  }
+
+  :global(html.dark) .extra-image,
+  :global(html.dark) .thanks-image,
+  :global(html.dark) .qr-image-area img,
+  :global(html.dark) .media-row img {
+    border-color: #27272a;
+    background: #09090b;
+  }
+
+  :global(html.dark) .thank-you-message {
+    color: #4ade80;
+  }
+
+  /* =========================================================
+     RESPONSIVE CHO MOBILE & TABLET
+     ========================================================= */
+  @media (max-width: 900px) {
+    .map-layout {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-left {
+      width: 100%;
+      position: static;
+    }
+
+    .pagoda-list-container {
+      height: auto;
+      min-height: 0;
+      max-height: 280px;
+    }
+
+    .info-sidebar {
+      width: 100%;
+      padding: 16px;
+    }
+
+    .map-embed-wrap :global(iframe) {
+      height: 280px;
+    }
+
+    .extra-image,
+    .thanks-image {
+      max-width: 100%;
+      max-height: 240px;
+    }
+
+    .qr-image-area,
+    .media-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-image-area img,
+    .media-row img {
+      flex: none;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      max-height: 400px;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Chuyển đổi Dạng xem
+    const toggleBtns = document.querySelectorAll('.toggle-btn');
+    const viewContents = document.querySelectorAll('.view-content');
+
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.getAttribute('data-view');
+        toggleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        viewContents.forEach(content => {
+          content.classList.remove('active');
+          if (content.classList.contains(`view-${view}`)) {
+            content.classList.add('active');
+          }
+        });
+      });
+    });
+
+    // 2. Kích hoạt Thiền viện & Tự động cuộn đến Nội dung trên Di động
+    const triggerItems = document.querySelectorAll('.trigger-item');
+    const panels = document.querySelectorAll('.info-panel');
+    const infoSidebar = document.getElementById('infoSidebar');
+
+    // Set default first pagoda clicked & showing info
+    const defaultId = "839f93fd-4b50-54b0-8cef-0e58cbe0ad25";
+
+    function activatePagoda(id, isClick = false) {
+      triggerItems.forEach(item => {
+        if (item.getAttribute('data-id') === id) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+
+      panels.forEach(panel => panel.classList.remove('active'));
+      const activePanel = document.getElementById(`panel-${id}`);
+      if (activePanel) {
+        activePanel.classList.add('active');
+      }
+
+      // Khi người dùng bấm trên Mobile (< 900px), tự động cuộn nhẹ xuống khung thông tin
+      if (isClick && window.innerWidth <= 900 && infoSidebar) {
+        infoSidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    activatePagoda(defaultId, true);
+
+    triggerItems.forEach(item => {
+/*      item.addEventListener('mouseenter', () => {
+        const targetId = item.getAttribute('data-id');
+        activatePagoda(targetId, false);
+      });*/
+
+      item.addEventListener('click', () => {
+        const targetId = item.getAttribute('data-id');
+        activatePagoda(targetId, true);
+      });
+    });
+  });
+</script>

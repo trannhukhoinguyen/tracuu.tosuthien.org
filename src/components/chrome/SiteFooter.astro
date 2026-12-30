@@ -4,6 +4,7 @@ import Logomark from '@/components/ui/Logomark.astro';
 import { docsParentCategories } from '@/config/docs';
 import { footerLinks, siteConfig } from '@/config/site';
 import { getCategoriesForParent, getCategoryHref } from '@/lib/docs';
+import { isExternalHref } from '@/lib/helper.ts';
 
 const socialIcon = (label: string) => {
   const key = label.toLowerCase();
@@ -59,7 +60,7 @@ const socialIcon = (label: string) => {
         <ul class="mt-4 space-y-2.5">
           {footerLinks.map((link) => (
             <li>
-              <a href={link.href} class="footer-link">
+              <a href={link.href} target={isExternalHref(link.href) ? "_blank" : "_self"} class="footer-link">
                 {link.label}
               </a>
             </li>

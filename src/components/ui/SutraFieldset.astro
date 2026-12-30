@@ -39,13 +39,22 @@ const {
       user-select: none;
     }
 
-    .buddha-speech {
+    /* Áp dụng cho cả div cha và các thẻ con (p, blockquote, strong, em...) từ MDX slot */
+    .buddha-speech,
+    .buddha-speech :global(p),
+    .buddha-speech :global(blockquote),
+    .buddha-speech :global(strong),
+    .buddha-speech :global(em),
+    .buddha-speech :global(li) {
       position: relative;
-      /* Hiệu ứng dát vàng và lóa sáng quét qua đúng 1 lần rồi dừng */
-      background: var(--linear-buddha-glow);
+      background: var(
+        --linear-buddha-glow,
+        linear-gradient(90deg, #b8860b 0%, #ffd700 25%, #fff8dc 50%, #ffd700 75%, #b8860b 100%)
+      );
       background-size: 250% auto;
-      color: transparent;
       -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       -webkit-text-fill-color: transparent;
       animation: goldSweep 1.5s ease-out forwards;
       font-weight: 800;
