@@ -11,23 +11,39 @@ const {
 ---
 
 <fieldset style="margin-block: 8px">
-    <legend><h4>{ iconTop } <span class="buddha-icon" title={type === "sutra" ? "KINH" : type === "mantra" ? "CHÂN NGÔN" : title}>
-      {type === "sutra" ? buddhaIcon : type === "mantra" ? "📿" : icon}
-    </span></h4></legend>
     <div class="buddha-speech-container">
+      <legend>
+        <h4>
+          { iconTop }
+          <span class="buddha-icon" title={type === "sutra" ? "KINH" : type === "mantra" ? "CHÂN NGÔN" : title}>
+          {type === "sutra" ? buddhaIcon : type === "mantra" ? "📿" : icon}
+        </span>
+        </h4>
+      </legend>
         <div class="buddha-speech">
             <slot />
         </div>
     </div>
 </fieldset>
   {
-    explainTitle ? <h5>{ iconBottom } { explainTitle }</h5> : null
+    explainTitle ? <h5 class="explain-title icon-tile">{ iconBottom } { explainTitle }</h5> : null
   }
 
 <style scoped>
+    legend h4 {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+    }
+    .explain-title {
+      padding-inline: 12px;
+      padding-block: 6px;
+    }
+
     .buddha-speech-container {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       position: relative;
     }
@@ -67,5 +83,10 @@ const {
         100% {
             background-position: 0% 0;
         }
+    }
+
+    /* Chỉ áp dụng nhẹ cho theme light nếu bạn vẫn muốn giữ màu vàng sáng */
+    [data-theme="light"] .buddha-speech {
+      filter: drop-shadow(0 1px 1px rgba(120, 53, 15, 0.35));
     }
 </style>
