@@ -18,143 +18,137 @@ export const withWebsite = <T extends EateryLocation>(
     website,
   }));
 };
-export const chainKhoi = [
+export const chainBMCKhoi = [
   {
-    name: "Bánh mì chay KHÔI | Cách Mạng Tháng Tám",
+    name: 'Bánh mì chay KHÔI | Cách Mạng Tháng Tám',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "342C Cách Mạng Tháng Tám, phường 9",
+    address: '',
+    phone: '342C Cách Mạng Tháng Tám, phường 9',
   },
   {
-    name: "Bánh mì chay KHÔI | Trần Bình Trọng",
+    name: 'Bánh mì chay KHÔI | Trần Bình Trọng',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "126 Trần Bình Trọng, phường 2",
+    address: '',
+    phone: '126 Trần Bình Trọng, phường 2',
   },
   {
-    name: "Bánh mì chay KHÔI | Lý Thường Kiệt",
+    name: 'Bánh mì chay KHÔI | Lý Thường Kiệt',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "207 Lý Thường Kiệt",
+    address: '',
+    phone: '207 Lý Thường Kiệt',
   },
   {
-    name: "Bánh mì chay KHÔI | Huỳnh Văn Bánh",
-    lat: 0,
-    lng: 0,
-    address: "",
-    phone: "61 Huỳnh Văn Bánh, phường 15",
+    name: 'Bánh mì chay KHÔI | Huỳnh Văn Bánh',
+    lat: 10.794706101778676,
+    lng: 106.68123790000001,
+    address: '',
+    phone: '61 Huỳnh Văn Bánh, phường 15',
   },
   {
-    name: "Bánh mì chay KHÔI | Nguyễn Văn Thương",
-    lat: 0,
-    lng: 0,
-    address: "",
-    phone: "117 Nguyễn Văn Thương",
+    name: 'Bánh mì chay KHÔI | Nguyễn Văn Thương',
+    lat: 10.80283999823675,
+    lng: 106.71939656931524,
+    address: '',
+    phone: '117 Nguyễn Văn Thương',
   },
   {
-    name: "Bánh mì chay KHÔI | Trường Sa",
+    name: 'Bánh mì chay KHÔI | Trường Sa',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "338 Trường Sa",
+    address: '',
+    phone: '338 Trường Sa',
   },
   {
-    name: "Bánh mì chay KHÔI | Cách Mạng Tháng Tám",
+    name: 'Bánh mì chay KHÔI | Cách Mạng Tháng Tám',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "429 Cách Mạng Tháng Tám",
+    address: '',
+    phone: '429 Cách Mạng Tháng Tám',
   },
   {
-    name: "Bánh mì chay KHÔI | Lê Đức Thọ",
+    name: 'Bánh mì chay KHÔI | Lê Đức Thọ',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "197 Lê Đức Thọ",
+    address: '',
+    phone: '197 Lê Đức Thọ',
   },
   {
-    name: "Bánh mì chay KHÔI | Tôn Đản",
+    name: 'Bánh mì chay KHÔI | Tôn Đản',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "204 Tôn Đản",
+    address: '',
+    phone: '204 Tôn Đản',
   },
   {
-    name: "Bánh mì chay KHÔI | Lê Văn Lương",
+    name: 'Bánh mì chay KHÔI | Lê Văn Lương',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "231 Lê Văn Lương",
+    address: '',
+    phone: '231 Lê Văn Lương',
   },
   {
-    name: "Bánh mì chay KHÔI | Tân Quý",
+    name: 'Bánh mì chay KHÔI | Tân Quý',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "44B Tân Quý",
+    address: '',
+    phone: '44B Tân Quý',
   },
   {
-    name: "Bánh mì chay KHÔI | Nguyễn Phúc Chu",
+    name: 'Bánh mì chay KHÔI | Nguyễn Phúc Chu',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "22 Nguyễn Phúc Chu",
+    address: '',
+    phone: '22 Nguyễn Phúc Chu',
   },
   {
-    name: "Bánh mì chay KHÔI | Bông Sao",
+    name: 'Bánh mì chay KHÔI | Bông Sao',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "125 Bông Sao",
+    address: '',
+    phone: '125 Bông Sao',
   },
   {
-    name: "Bánh mì chay KHÔI | Lạc Long Quân",
+    name: 'Bánh mì chay KHÔI | Lạc Long Quân',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "101 Lạc Long Quân",
+    address: '',
+    phone: '101 Lạc Long Quân',
   },
   {
-    name: "Bánh mì chay KHÔI | Thoại Ngọc Hầu",
+    name: 'Bánh mì chay KHÔI | Thoại Ngọc Hầu',
     lat: 0,
     lng: 0,
-    address: "",
-    phone: "10C Thoại Ngọc Hầu",
+    address: '',
+    phone: '10C Thoại Ngọc Hầu',
   },
 ];
 
 export const chainBaXa = [
   {
-    name: 'Nhà hàng thuần chay Bà Xã | Pasteur',
-    lat: 0,
-    lng: 0,
-    address: '178/4 Pasteur, phường Bến Nghé',
-  },
-  {
     name: 'Nhà hàng thuần chay Bà Xã | Trương Định',
-    lat: 0,
-    lng: 0,
+    lat: 10.77871985808638,
+    lng: 106.68856302364838,
     address: '107K Trương Định, phường Võ Thị Sáu',
   },
   {
     name: 'Nhà hàng thuần chay Bà Xã | Nguyễn Trãi',
-    lat: 0,
-    lng: 0,
+    lat: 10.754465516317953,
+    lng: 106.66703440715058,
     address: '636 Nguyễn Trãi, phường 7',
   },
   {
     name: 'Nhà hàng thuần chay Bà Xã | Nguyễn Văn Trỗi',
-    lat: 0,
-    lng: 0,
+    lat: 10.792411171379667,
+    lng: 106.680152615465,
     address: '21G Nguyễn Văn Trỗi, phường 11',
   },
   {
     name: 'Nhà hàng thuần chay Bà Xã | Hoàng Hoa Thám',
-    lat: 0,
-    lng: 0,
+    lat: 10.807265704989259,
+    lng: 106.64807510557947,
     address: '160 Hoàng Hoa Thám, phường 12',
   },
 ];
@@ -241,16 +235,31 @@ export const chainLacBuffet = [
 
 export const chainBepChayPHP = [
   {
-    name: "Bếp chay Phạm Hồng Phước | Cách Mạng Tháng Tám",
-    lat: 0,
-    lng: 0,
-    address: "199/15 Cách Mạng Tháng Tám, phường 4",
+    name: 'Bếp chay Phạm Hồng Phước | Cách Mạng Tháng Tám',
+    lat: 10.775335707107411,
+    lng: 106.68535006325007,
+    address: '199/15 Cách Mạng Tháng Tám, p. Bàn Cờ (phường 2)',
   },
   {
-    name: "Bếp chay Phạm Hồng Phước | Trường Sa",
-    lat: 0,
-    lng: 0,
-    address: "140 Trường Sa, phường 2",
+    name: 'Bếp chay Phạm Hồng Phước | Trường Sa',
+    lat: 10.794161626949151,
+    lng: 106.69859883877469,
+    address: '140 Trường Sa, p. Gia Định (phường 2)',
+  },
+];
+
+export const chainBMCTot = [
+  {
+    name: 'Bánh Mì Chay Tốt | Âu Cơ',
+    lat: 10.775564885845858,
+    lng: 106.64720069693692,
+    address: '293 Âu Cơ, Tân Phú, Hồ Chí Minh',
+  },
+  {
+    name: 'Bánh Mì Chay Tốt | Hoàng Sa',
+    lat: 10.791672291888114,
+    lng: 106.66118119865257,
+    address: '1315 Hoàng Sa, Tân Sơn Nhất, Hồ Chí Minh',
   },
 ];
 
@@ -296,120 +305,121 @@ export const chainLauHoangDat = [
   },
 ];
 
-export const chainDieu = [
+export const hasDieu = [
   {
-    name: "Cơm chay Diệu Hương - D5",
+    name: 'Cơm chay Diệu Hương - D5',
     lat: 10.806443725075551,
     lng: 106.71387898650757,
-    address: "40 D5, Phường 25, Thạnh Mỹ Tây, Hồ Chí Minh, Vietnam"
+    address: '40 D5, Phường 25, Thạnh Mỹ Tây, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi 2 - ĐT745 - Lái Thiêu",
+    name: 'Cơm chay Diệu Nhi 2 - ĐT745 - Lái Thiêu',
     lat: 10.913042582107428,
     lng: 106.6991170410946,
-    address: "90 ĐT745 (Cách Mạng Tháng Tám), Lái Thiêu, Hồ Chí Minh, Vietnam"
+    address: '90 ĐT745 (Cách Mạng Tháng Tám), Lái Thiêu, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - khu phố Thạnh Bình - Thuận An",
+    name: 'Cơm chay Diệu Nhi - khu phố Thạnh Bình - Thuận An',
     lat: 10.948170111010379,
     lng: 106.69014572220723,
-    address: "32A/1,KP. THÀNH LỢI, P. An Thạnh Thuận An, Bình Dương -0933 789, 247, 32a Cách Mạng Tháng Tám, An Thạnh, Thuận An, Hồ Chí Minh, Vietnam"
+    address:
+      '32A/1,KP. THÀNH LỢI, P. An Thạnh Thuận An, Bình Dương -0933 789, 247, 32a Cách Mạng Tháng Tám, An Thạnh, Thuận An, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Chánh Nghĩa - Thủ Dầu Một",
+    name: 'Cơm chay Diệu Nhi - Chánh Nghĩa - Thủ Dầu Một',
     lat: 10.977284715181064,
     lng: 106.66316157313764,
-    address: "209a Phường Chánh Nghĩa, Chánh Nghĩa, Thủ Dầu Một, Hồ Chí Minh, Vietnam"
+    address: '209a Phường Chánh Nghĩa, Chánh Nghĩa, Thủ Dầu Một, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Hiệp Bình Chánh",
+    name: 'Cơm chay Diệu Nhi - Hiệp Bình Chánh',
     lat: 10.838511042044408,
     lng: 106.72607749441327,
-    address: "Sô 48, Hiệp Bình Chánh, Hiệp Bình, Hồ Chí Minh 700000, Vietnam"
+    address: 'Sô 48, Hiệp Bình Chánh, Hiệp Bình, Hồ Chí Minh 700000, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Hội Nghĩa - Bình Cơ",
+    name: 'Cơm chay Diệu Nhi - Hội Nghĩa - Bình Cơ',
     lat: 11.105128398502211,
     lng: 106.76257490806583,
-    address: "4Q36+XX3, ĐT747, Hội Nghĩa, Bình Cơ, Hồ Chí Minh, Vietnam"
+    address: '4Q36+XX3, ĐT747, Hội Nghĩa, Bình Cơ, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Huỳnh Văn Lũy",
+    name: 'Cơm chay Diệu Nhi - Huỳnh Văn Lũy',
     lat: 10.993606551086106,
     lng: 106.67419482537053,
-    address: "207 Huỳnh Văn Lũy, Phú Lợi, Hồ Chí Minh, Vietnam"
+    address: '207 Huỳnh Văn Lũy, Phú Lợi, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Huỳnh Văn Nghê",
+    name: 'Cơm chay Diệu Nhi - Huỳnh Văn Nghê',
     lat: 10.830867833186037,
     lng: 106.63663171894005,
-    address: "68 Huỳnh Văn Nghệ, Phường 15, Tân Sơn, Hồ Chí Minh, Vietnam"
+    address: '68 Huỳnh Văn Nghệ, Phường 15, Tân Sơn, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - khu phố Thạnh Bình - Thuận An",
+    name: 'Cơm chay Diệu Nhi - khu phố Thạnh Bình - Thuận An',
     lat: 10.948170111010379,
     lng: 106.69014572220723,
-    address: "52/a81 khu phố 10 khu dân cư việt sing Khu phố 10, Thuận An, Hồ Chí Minh, Vietnam"
+    address: '52/a81 khu phố 10 khu dân cư việt sing Khu phố 10, Thuận An, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Nguyễn Gia Trí",
+    name: 'Cơm chay Diệu Nhi - Nguyễn Gia Trí',
     lat: 10.804260016127042,
     lng: 106.71467540662435,
-    address: "69/28 Nguyễn Gia Trí, Phường 25, Thạnh Mỹ Tây, Hồ Chí Minh, Vietnam"
+    address: '69/28 Nguyễn Gia Trí, Phường 25, Thạnh Mỹ Tây, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Nguyễn Xí",
+    name: 'Cơm chay Diệu Nhi - Nguyễn Xí',
     lat: 10.813842938369156,
     lng: 106.70931929210535,
-    address: "124 Nguyễn Xí, Phường 26, Bình Thạnh, Hồ Chí Minh, Vietnam"
+    address: '124 Nguyễn Xí, Phường 26, Bình Thạnh, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Nơ Trang Long",
+    name: 'Cơm chay Diệu Nhi - Nơ Trang Long',
     lat: 10.819650607236053,
     lng: 106.70244517323692,
-    address: "420 Nơ Trang Long, Phường 13, Bình Lợi Trung, Hồ Chí Minh 700000, Vietnam"
+    address: '420 Nơ Trang Long, Phường 13, Bình Lợi Trung, Hồ Chí Minh 700000, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Phan Huy Ích",
+    name: 'Cơm chay Diệu Nhi - Phan Huy Ích',
     lat: 10.830815142824926,
     lng: 106.63674973648699,
-    address: "25 Phan Huy Ích, Phường 15, Tân Sơn, Hồ Chí Minh, Vietnam"
+    address: '25 Phan Huy Ích, Phường 15, Tân Sơn, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - Thoại Ngọc Hầu - Phú Thạnh",
+    name: 'Cơm chay Diệu Nhi - Thoại Ngọc Hầu - Phú Thạnh',
     lat: 10.77953950637922,
     lng: 106.63181981021935,
-    address: "196 Thoại Ngọc Hầu, Phú Thạnh, Hồ Chí Minh 72000, Vietnam"
+    address: '196 Thoại Ngọc Hầu, Phú Thạnh, Hồ Chí Minh 72000, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Nhi - TL8 - Bình Mỹ",
+    name: 'Cơm chay Diệu Nhi - TL8 - Bình Mỹ',
     lat: 10.977271182070503,
     lng: 106.64366854039383,
-    address: "1979 TL8, Bình Mỹ, Hồ Chí Minh, Vietnam",
+    address: '1979 TL8, Bình Mỹ, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm Chay Diệu Quyên - Nguyễn Văn Lạc",
+    name: 'Cơm Chay Diệu Quyên - Nguyễn Văn Lạc',
     lat: 10.79252907105521,
     lng: 106.70910745888459,
-    address: "95 Nguyễn Văn Lạc, Phường 19, Thạnh Mỹ Tây, Hồ Chí Minh, Vietnam",
+    address: '95 Nguyễn Văn Lạc, Phường 19, Thạnh Mỹ Tây, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Thảo - Phan Văn Trị - Bình Thạnh",
+    name: 'Cơm chay Diệu Thảo - Phan Văn Trị - Bình Thạnh',
     lat: 10.814292167120731,
     lng: 106.69532483192657,
-    address: "202 Phan Văn Trị, Phường 11, Bình Thạnh, Hồ Chí Minh, Vietnam",
+    address: '202 Phan Văn Trị, Phường 11, Bình Thạnh, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Thoa - Bùi Đình Tuý - Bình Thạnh",
+    name: 'Cơm chay Diệu Thoa - Bùi Đình Tuý - Bình Thạnh',
     lat: 10.808118373399813,
     lng: 106.70486698410407,
-    address: "136 Bùi Đình Tuý, Phường 12, Bình Thạnh, Hồ Chí Minh, Vietnam",
+    address: '136 Bùi Đình Tuý, Phường 12, Bình Thạnh, Hồ Chí Minh, Vietnam',
   },
   {
-    name: "Cơm chay Diệu Vy - Huỳnh Đình Hai - Bình Thạnh",
+    name: 'Cơm chay Diệu Vy - Huỳnh Đình Hai - Bình Thạnh',
     lat: 10.804154479408517,
     lng: 106.69909780721532,
-    address: "65 Huỳnh Đình Hai, Phường 14, Bình Thạnh, Hồ Chí Minh, Vietnam",
+    address: '65 Huỳnh Đình Hai, Phường 14, Bình Thạnh, Hồ Chí Minh, Vietnam',
   },
   {
     name: 'Chay Diệu Hòa | 18 Đ. Lê Quang Sung, phường 2',
@@ -429,15 +439,15 @@ export const chainDieu = [
     lng: 0,
     address: '',
   },
+  {
+    name: 'Bếp Chay Diệu An - Thạnh Mỹ Tây',
+    lat: 10.790323140184185,
+    lng: 106.71545746281751,
+    address: '142 Ngô Tất Tố, Phường Thạnh Mỹ Tây, Thạnh Mỹ Tây, Hồ Chí Minh 70000, Vietnam',
+  },
 ];
 
 export const inHCMC = [
-  {
-    name: "Bếp Chay Diệu An - Thạnh Mỹ Tây",
-    lat: 10.790323140184185,
-    lng: 106.71545746281751,
-    address: "142 Ngô Tất Tố, Phường Thạnh Mỹ Tây, Thạnh Mỹ Tây, Hồ Chí Minh 70000, Vietnam"
-  },
   {
     name: "Bếp Chay Mãn Tự - Chợ Lớn",
     lat: 10.754307699467928,
@@ -1611,12 +1621,6 @@ export const newPlaces = [
     lat: 0,
     lng: 0,
     address: '48 Đ. Hồ Bá Kiện, phường 15',
-  },
-  {
-    name: 'Bánh mì chay KHÔI',
-    lat: 0,
-    lng: 0,
-    address: '207 Đ. Lý Thường Kiệt',
   },
   {
     name: 'Cơm chay Diệu Thảo',
@@ -3013,14 +3017,16 @@ export const newPlaces = [
 ];
 
 export const allEateryPlaces: EateryLocation[] = [
-  ...withWebsite(chainBanhMiXanh, 'https://banhmixanh.com/'),
-  ...withWebsite(chainKhoi, 'https://banhmichaykhoi.vn/'),
+  ...withWebsite(chainBanhMiXanh, 'https://banhmixanh.com'),
+  ...withWebsite(chainBMCKhoi, 'https://banhmichaykhoi.vn'),
+  ...withWebsite(chainBMCTot, 'https://www.facebook.com/banhmichaytot'),
   ...withWebsite(chainBuddhaChay, 'https://buddhachay.vn/nha-hang-buddha-chay-ca-si-phi-nhung'),
-  ...withWebsite(chainBepChayPHP, 'https://www.facebook.com/bepchayphamhongphuoc/'),
-  ...withWebsite(chainLacBuffet, 'https://www.facebook.com/lac.buffetlauraunam/'),
-  ...withWebsite(chainLauHoangDat, 'https://www.facebook.com/lau.chay.hoang.at/'),
+  ...withWebsite(chainBepChayPHP, 'https://www.facebook.com/bepchayphamhongphuoc'),
+  ...withWebsite(chainLacBuffet, 'https://www.facebook.com/lac.buffetlauraunam'),
+  ...withWebsite(chainLauHoangDat, 'https://www.facebook.com/lau.chay.hoang.at'),
   ...withWebsite(chainBCCLiHai, 'https://www.facebook.com/banhcanhchaylihai'),
-  ...chainDieu,
+  ...withWebsite(chainBaXa, 'https://chaybaxa.com'),
+  ...hasDieu,
   ...inHCMC,
   ...inDalat,
   ...inTayNinh,
